@@ -1,4 +1,12 @@
 spring:
+  redis:
+    host: localhost
+    port: 6379
+  security:
+    user:
+      name: admin
+      password: admin123
+      roles: ADMIN
   application:
     name: lab-operations
   
@@ -41,3 +49,14 @@ logging:
   level:
     com.sivalab.laboperations: DEBUG
     org.springframework.web: DEBUG
+rate-limits:
+  default:
+    limit: 100
+    windowSeconds: 60
+  endpoints:
+    "POST:/api/v1/resilient/barcodes/qr":
+      limit: 50
+      windowSeconds: 60
+    "GET:/visits":
+      limit: 100
+      windowSeconds: 60

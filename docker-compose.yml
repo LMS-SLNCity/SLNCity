@@ -44,6 +44,11 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
+  redis:
+      image: redis:7-alpine
+      ports:
+        - "6379:6379"
+
   # Lab Operations Application (optional - for full stack development)
   app:
     build:
